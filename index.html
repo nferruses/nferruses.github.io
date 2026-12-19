@@ -908,7 +908,7 @@
   <aside class="dk-menu">
     <button type="button" class="dk-logo" data-go="0">Nacho Ferruses<small>Content · Social media · Copenhagen</small></button>
     <nav class="dkm-nav" id="dkNav" aria-label="Sections"><span class="dk-rl"></span><span class="dk-ind" id="dkInd"></span></nav>
-    <div class="dk-menu-foot"><a class="dk-lnk" id="dkMail" href="#">nferruses@gmail.com</a></div>
+    <div class="dk-menu-foot"><a class="dk-lnk" href="ugc/">Portfolio UGC ↗</a><a class="dk-lnk" id="dkMail" href="#">nferruses@gmail.com</a></div>
   </aside>
   <div class="dk-text" id="dkText"></div>
   <div class="dk-count" aria-hidden="true"><span id="dkNow">01</span><span class="dk-bar"><i id="dkBar"></i></span><span id="dkAll">11</span></div>
@@ -1655,7 +1655,7 @@
         if(c.photos&&h.indexOf('<div class="dk-wk">')>-1) h=h.replace('<div class="dk-wk">',media+'<div class="dk-wk">'); else h+=media;
         html+='<section class="mb-sec" id="mb-'+s.id+'">'+h+'</section>';
       });
-      html+='<footer class="mb-foot">Nacho Ferruses · Copenhagen</footer>';
+      html+='<footer class="mb-foot">Nacho Ferruses · Copenhagen · <a href="ugc/" style="color:inherit;text-decoration:underline">Portfolio UGC</a></footer>';
       mob.innerHTML=html; document.body.appendChild(mob);
       $$('.mb-sec',mob).forEach(function(sec){
         var ph=$('.mb-ph',sec); if(!ph) return;
