@@ -332,6 +332,16 @@ footer{text-align:center;font-size:13px;color:var(--sub);padding:22px 18px 28px;
 .pal button{font:inherit;border:0;border-radius:10px;background:#eee;color:#111;min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .pal button i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 .pal button[aria-pressed=true]{background:#111;color:#fff}
+
+/* viajes + experiencias en la misma fila */
+.split{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2.2vw,28px)}
+.g-tr{flex:3 1 0;max-width:calc(3*230px + 2*28px)}.g-ex{flex:1 1 0;max-width:230px}
+.split .phones{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.nobr{height:18px;margin:14px 0 -2px}
+.g-ex h3,.g-tr h3{white-space:nowrap}
+@media(max-width:700px){.split{flex-direction:column;align-items:stretch;gap:44px}.g-tr,.g-ex{max-width:none}.nobr{display:none}
+ .split .phones{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+ .g-tr .phones>div:last-child:nth-child(odd),.g-ex .phones>div:only-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}}
 </style>
 </head>
 <body>
@@ -353,9 +363,10 @@ footer{text-align:center;font-size:13px;color:var(--sub);padding:22px 18px 28px;
 <section class="band" id="videos">
   <div class="wrap">
     <div class="row">
-      <h3 data-t="v1"></h3>
-      <div class="bracket" style="width:min(78%,860px)"></div>
-      <div class="phones" style="--n:3" id="samples"></div>
+      <div class="split">
+        <div class="grp g-tr"><h3 data-t="v1"></h3><div class="bracket" style="width:68%"></div><div class="phones" id="samples"></div></div>
+        <div class="grp g-ex"><h3 data-t="v1b"></h3><div class="nobr"></div><div class="phones" id="exp"></div></div>
+      </div>
     </div>
     <div class="row" id="mi-contenido">
       <h3 data-t="v2"></h3><small data-t="v2s"></small>
@@ -408,22 +419,22 @@ footer{text-align:center;font-size:13px;color:var(--sub);padding:22px 18px 28px;
 {
 const T={
 es:{place:'Nacho Ferruses · Copenhague, 2026',m1:'Vídeos',m2:'Mi contenido',m3:'Por qué yo',m4:'Feedback',m5:'Sobre mí',m6:'Contacto',more:'Más sobre mí',m7:'Resultados',res:'Resultados',hi:'¡dale al sonido!',kick:'Vídeos para marcas, contados como se los contaría a un amigo. Desde <b>Copenhague</b>, en <b>español e inglés</b>.',gearnote:'Con lo que grabo:',gear:[['iPhone 17','cámara'],['Hollyland','micro inalámbrico'],['Trípodes','fijos y de mano'],['Luces','para interior y noches de invierno']],
-  v1:'Experiencias',v1s:'',v2:'Mi contenido',v2s:'Vídeos orgánicos en Instagram',views:'vistas',kitnote:'Datos de TikTok e Instagram, diciembre 2026.',kit:[['1,9K','seguidores en Instagram'],['1,5K','seguidores en TikTok'],['35K','me gusta en TikTok'],['161K','vistas en mi vídeo más visto'],['41 %','audiencia en España'],['59 %','mujeres'],['52 %','de 25 a 34 años'],['5-8K','vistas medias por reel en Instagram']],
+  v1:'Viajes',v1b:'Experiencias',v1s:'',v2:'Mi contenido',v2s:'Vídeos orgánicos en Instagram',views:'vistas',kitnote:'Datos de TikTok e Instagram, diciembre 2026.',kit:[['1,9K','seguidores en Instagram'],['1,5K','seguidores en TikTok'],['35K','me gusta en TikTok'],['161K','vistas en mi vídeo más visto'],['41 %','audiencia en España'],['59 %','mujeres'],['52 %','de 25 a 34 años'],['5-8K','vistas medias por reel en Instagram']],
   why:'¿Por qué yo?',refs:'Feedback',refnote:'',about:'Sobre mí',
   howcap:'Así trabajo yo',aboutp:'Siempre me ha gustado contar historias, y por eso estudié Periodismo. Hace casi tres años me mudé a Copenhague y empecé a contar la mía en redes: lo que me sorprende, lo que me cuesta y lo que me encanta de vivir aquí.\n\nHoy llevo el contenido y la comunidad de byACRE, una marca danesa, donde escribo, grabo y edito vídeos. Su contenido superó los 110 millones de visualizaciones en un año.',
   talk:'¿Hablamos?',copy:'Copiar email',copied:'Copiado',
   whyl:['Vivo en Copenhague: tu marca tiene de fondo ==una de las ciudades más bonitas de Europa==.','Hablo **español, inglés y catalán**: tu marca llega a ==mucha más gente== con un solo creador.','Soy un ==«sí» a todo==: un plan de aventura, una noche tranquila en casa o un viaje. Tu producto aparece en mi día a día real, no en un decorado. ~~¡Seguro que tu marca encaja conmigo!~~','**Guion, grabación, edición y subtítulos:** te llega el vídeo ==listo para publicar==.'],
   facts:['Español','Inglés','Catalán'],
-  samples:[['aros-goth','Museo ARoS'],['tailandia-web','Itinerario Tailandia'],['singapur-web','Aeropuerto de Singapur'],['creative-space','Creative Space'],['','Clase de cocina'],['','Santuario de elefantes']],soon:'Próximamente',
+  exp:[['creative-space','Creative Space']],samples:[['aros-goth','Museo ARoS'],['tailandia-web','Itinerario Tailandia'],['singapur-web','Aeropuerto de Singapur'],['','Clase de cocina'],['','Santuario de elefantes']],soon:'Próximamente',
   mine:['Cosas que me mantienen humilde en Dinamarca','El baño de Copenhague','Modas de Copenhague en las que sí y no caigo']},
 en:{place:'Nacho Ferruses · Copenhagen, 2026',m1:'Videos',m2:'My content',m3:'Why me',m4:'Feedback',m5:'About me',m6:'Contact',more:'More about me',m7:'Results',res:'Results',hi:'turn the sound on!',kick:'Videos for brands, told the way I\'d tell a friend. From <b>Copenhagen</b>, in <b>English and Spanish</b>.',gearnote:'What I film with:',gear:[['iPhone 17','camera'],['Hollyland','wireless mic'],['Tripods','fixed and handheld'],['Lights','for indoors and winter nights']],
-  v1:'Experiences',v1s:'',v2:'My content',v2s:'Organic videos on Instagram',views:'views',kitnote:'TikTok and Instagram data, December 2026.',kit:[['1.9K','Instagram followers'],['1.5K','TikTok followers'],['35K','TikTok likes'],['161K','views on my top video'],['41%','audience in Spain'],['59%','women'],['52%','aged 25 to 34'],['5-8K','average views per Instagram reel']],
+  v1:'Travel',v1b:'Experiences',v1s:'',v2:'My content',v2s:'Organic videos on Instagram',views:'views',kitnote:'TikTok and Instagram data, December 2026.',kit:[['1.9K','Instagram followers'],['1.5K','TikTok followers'],['35K','TikTok likes'],['161K','views on my top video'],['41%','audience in Spain'],['59%','women'],['52%','aged 25 to 34'],['5-8K','average views per Instagram reel']],
   why:'Why me?',refs:'Feedback',refnote:'',about:'About me',
   howcap:'This is how I work',aboutp:'I\'ve always loved telling stories, and that\'s why I studied Journalism. Almost three years ago I moved to Copenhagen and started telling mine online: what surprises me, what I struggle with and what I love about living here.\n\nToday I run content and community at byACRE, a Danish brand, where I script, shoot and edit videos. Their content passed 110 million views in a year.',
   talk:'Shall we talk?',copy:'Copy email',copied:'Copied',
   whyl:['I live in Copenhagen: your brand gets ==one of the most beautiful cities in Europe== as its backdrop.','I speak **Spanish, English and Catalan**: your brand reaches ==far more people== with just one creator.','I\'m a ==«yes» to everything==: an adventure, a quiet night in or a trip. Your product shows up in my real everyday life, not on a set. ~~I\'m sure your brand fits with me!~~','**Script, filming, editing and subtitles:** you get a video ==ready to post==.'],
   facts:['Spanish','English','Catalan'],
-  samples:[['aros-goth','ARoS museum'],['tailandia-web','Thailand itinerary'],['singapur-web','Singapore airport'],['creative-space','Creative Space'],['','Cooking class'],['','Elephant sanctuary']],soon:'Coming soon',
+  exp:[['creative-space','Creative Space']],samples:[['aros-goth','ARoS museum'],['tailandia-web','Thailand itinerary'],['singapur-web','Singapore airport'],['','Cooking class'],['','Elephant sanctuary']],soon:'Coming soon',
   mine:['Things that keep me humble in Denmark','The Copenhagen bathroom','Copenhagen trends I do and don\'t fall for']}
 };
 const G=['g1','g2','g3','g4'],IMG=['mc-humilde','mc-bano','mc-modas'],V=['161K','31K','17K'];
@@ -444,6 +455,7 @@ function render(l){
   const fm=x=>esc(x).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/~~(.+?)~~/g,'<em>$1</em>');document.getElementById('whylist').innerHTML=t.whyl.map(x=>`<li>${fm(x)}</li>`).join('');
   document.getElementById('facts').innerHTML=t.facts.map(x=>`<span>${esc(x)}</span>`).join('');
   const SM=t.samples.filter(([v])=>v);document.getElementById('samples').style.setProperty('--n',Math.min(SM.length,5));document.getElementById('samples').innerHTML=SM.map(([v,c])=>`<div><div class="ph">${v?`<div class="scr real tap"><video src="${v}.mp4" poster="${v}.jpg" autoplay muted loop playsinline preload="metadata"></video></div>`:`<div class="scr soon"><em>${esc(t.soon)}</em></div>`}</div><p class="pill">${esc(c)}</p></div>`).join('');
+  document.getElementById('exp').style.setProperty('--n',t.exp.length);document.getElementById('exp').innerHTML=t.exp.map(([v,c])=>`<div><div class="ph">${v?`<div class="scr real tap"><video src="${v}.mp4" poster="${v}.jpg" autoplay muted loop playsinline preload="metadata"></video></div>`:`<div class="scr soon"><em>${esc(t.soon)}</em></div>`}</div><p class="pill">${esc(c)}</p></div>`).join('');
   document.querySelectorAll('[data-h]').forEach(e=>{e.innerHTML=t[e.dataset.h]});
   const iv=document.getElementById('iv');if(!iv.src.endsWith(`intro-${l}.mp4`)){const m=iv.muted;iv.src=`intro-${l}.mp4`;iv.poster=`intro-${l}.jpg`;iv.muted=m;iv.play().catch(()=>{})}
   document.getElementById('mine').innerHTML=t.mine.map((c,i)=>`<div><div class="ph"><div class="scr real tap"><video src="${IMG[i]}.mp4" poster="${IMG[i]}.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tagv">▶ ${V[i]} ${t.views}</span></div></div><p class="cap">${esc(c)}</p></div>`).join('');
